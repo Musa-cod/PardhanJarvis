@@ -1,0 +1,20 @@
+<resources>
+    <string name="app_name">Pardhan Jarvis</string>
+    <string name="header_title">PARDHAN JARVIS</string>
+    <string name="status_ready">Ready</string>
+    <string name="status_listening">Sun raha hoon...</string>
+    <string name="status_thinking">Soch raha hoon...</string>
+    <string name="status_speaking">Bol raha hoon...</string>
+    <string name="wake_word_label">Wake word: Jarvis</string>
+    <string name="type_hint">Yahan type karein...</string>
+    <string name="api_key_missing_banner">Gemini API key missing hai. Mic use karne ke liye Settings mein key add karein.</string>
+    <string name="empty_chat_title">Assalam-o-Alaikum, Boss!</string>
+    <string name="empty_chat_subtitle">Main Pardhan Jarvis hoon. Mic dabao ya neeche type karo. Try: "time kya hai", "timer 1 minute", ya "youtube kholo".</string>
+    <string name="cd_mic_start">Mic shuru karein</string>
+    <string name="cd_mic_stop">Listening band karein</string>
+    <string name="cd_stop_speaking">Bolna band karein</string>
+    <string name="cd_send_message">Message bhejein</string>
+    <string name="cd_settings">Settings kholein</string>
+    <string name="cd_notes">Notes kholein</string>
+    <string name="cd_clear_chat">Chat saaf karein</string>
+</resources>

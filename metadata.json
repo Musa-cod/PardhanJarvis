@@ -1,0 +1,6 @@
+{
+  "name": "Pardhan Jarvis",
+  "description": "Iron Man JARVIS-style Roman Urdu / Hinglish voice assistant powered by Gemini 2.5 Flash, speech recognition, text-to-speech, wake word detection, timers, reminders, notes, and local commands.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
