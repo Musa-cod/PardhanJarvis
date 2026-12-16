@@ -1,4 +1,4 @@
-herepackage com.example.service
+package com.example.service
 
 import android.content.Context
 import android.net.ConnectivityManager
