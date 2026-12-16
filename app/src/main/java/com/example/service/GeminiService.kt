@@ -1,4 +1,4 @@
-package com.example.service
+herepackage com.example.service
 
 import android.content.Context
 import android.net.ConnectivityManager
@@ -22,7 +22,7 @@ sealed class GeminiResult {
     data class Error(val message: String) : GeminiResult()
 }
 
-// Handles requests to Gemini 2.5 Flash REST API using the user's saved API key
+// Handles requests to Gemini Flash REST API using the user's saved API key
 class GeminiService(private val context: Context) {
 
     private val client = OkHttpClient.Builder()
@@ -117,7 +117,11 @@ class GeminiService(private val context: Context) {
                         if (serverMsg?.contains("API key", ignoreCase = true) == true) {
                             GeminiResult.Error("API key galat lagti hai, Settings mein check karein")
                         } else {
-                            GeminiResult.Error("Kuch technical masla aa gaya (${response.code}). Thodi der baad try karein.")
+                            // Show the real Google error text so the cause is visible
+                            val detail = serverMsg?.let { "\n($it)" }.orEmpty()
+                            GeminiResult.Error(
+                                "Kuch technical masla aa gaya (${response.code}). Thodi der baad try karein.$detail"
+                            )
                         }
                     }
                 }
@@ -177,7 +181,8 @@ class GeminiService(private val context: Context) {
     }
 
     companion object {
-        private const val MODEL_NAME = "gemini-2.5-flash"
+        // Alias that always points to the current Flash model
+        private const val MODEL_NAME = "gemini-flash-latest"
         private val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
         private const val SYSTEM_INSTRUCTION =
             "Tum Pardhan Jarvis ho, ek helpful AI assistant. Roman Urdu / Hinglish mein short, clear aur friendly jawab do. Jawab 2 to 4 sentences mein rakho jab tak user detail na maange. Agar user kuch karne ke liye kahe jo tum browser mein nahi kar sakte, to batao aur alternative suggest karo."
